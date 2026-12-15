@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    environment:
+      TRUSTED_PROXY: 172.30.0.2
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+    volumes:
+      - finance-data:/data
+    networks:
+      default:
+        ipv4_address: 172.30.0.3
+    restart: unless-stopped
+  proxy:
+    image: caddy:2
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      default:
+        ipv4_address: 172.30.0.2
+    depends_on:
+      - app
+    restart: unless-stopped
+volumes:
+  finance-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

@@ -1,0 +1,11 @@
+[project]
+name = "personal-finance-api"
+version = "0.1.0"
+description = "Async personal finance API with JWT authentication and transaction history"
+requires-python = ">=3.14"
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["F", "I"]

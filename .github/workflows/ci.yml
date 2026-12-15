@@ -1,0 +1,18 @@
+name: Checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      JWT_SECRET_KEY: ci-only-secret-not-for-production-123456789
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check app main.py tests migrations scripts --select F,I
+      - run: ruff format --check app main.py tests migrations scripts
+      - run: python -m playwright install --with-deps chromium
+      - run: RUN_BROWSER_TESTS=1 BROWSER_CHANNEL=chromium python -m pytest -q
+      - run: docker build -t finance:test .

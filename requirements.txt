@@ -1,0 +1,9 @@
+fastapi==0.167.0
+pydantic==2.14.4
+uvicorn==0.56.0
+sqlalchemy[asyncio] == 2.0.45
+PyJWT>=2.10,<3
+pwdlib[argon2]>=0.3,<1
+aiosqlite>=0.20,<1
+httpx>=0.28,<1
+alembic>=1.14,<2
